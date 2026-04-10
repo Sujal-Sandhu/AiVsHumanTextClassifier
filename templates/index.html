@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaLens — AI vs Human Text Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">LinguaLens</span>
+      </div>
+      <nav class="header-nav">
+        <a href="/" class="nav-link active">Detector</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/api/health" class="nav-link" target="_blank">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Linguistic Fingerprint Analysis
+      </div>
+      <h1 class="hero-title">
+        Decode the<br>
+        <em>authorship</em><br>
+        of any text.
+      </h1>
+      <p class="hero-sub">
+        8 linguistic signals. Zero assumptions.
+        Identify AI-generated text through perplexity, burstiness, and structural fingerprinting.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Analyzer -->
+  <main class="analyzer-section">
+    <div class="analyzer-container">
+
+      <!-- Input Panel -->
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <span class="panel-label">INPUT TEXT</span>
+          <div class="char-counter">
+            <span id="charCount">0</span> / 10,000
+          </div>
+        </div>
+
+        <textarea
+          id="textInput"
+          class="text-area"
+          placeholder="Paste any text here — an essay, email, article, or student submission — and let the linguistic fingerprint reveal its authorship…"
+          maxlength="10000"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="input-footer">
+          <div class="sample-btns">
+            <span class="sample-label">Try a sample:</span>
+            <button class="sample-btn" data-type="ai">AI Sample</button>
+            <button class="sample-btn" data-type="human">Human Sample</button>
+          </div>
+          <button id="analyzeBtn" class="analyze-btn" disabled>
+            <span class="btn-text">Analyze Text</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="panel result-panel" id="resultPanel">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <div class="placeholder-icon">◈</div>
+          <p>Your linguistic analysis<br>will appear here.</p>
+        </div>
+
+        <div class="result-content hidden" id="resultContent">
+          <!-- Verdict -->
+          <div class="verdict-block" id="verdictBlock">
+            <div class="verdict-label" id="verdictLabel">—</div>
+            <div class="verdict-badge" id="verdictBadge">—</div>
+            <div class="verdict-confidence" id="verdictConfidence">—</div>
+          </div>
+
+          <!-- Probability Bar -->
+          <div class="prob-section">
+            <div class="prob-bar-track">
+              <div class="prob-bar-human" id="probBarHuman"></div>
+              <div class="prob-bar-ai" id="probBarAI"></div>
+            </div>
+            <div class="prob-labels">
+              <span class="prob-label human-label">
+                <span class="dot human-dot"></span>
+                Human <span id="humanProb">—</span>%
+              </span>
+              <span class="prob-label ai-label">
+                <span class="dot ai-dot"></span>
+                AI <span id="aiProb">—</span>%
+              </span>
+            </div>
+          </div>
+
+          <!-- Explanation -->
+          <p class="result-explanation" id="resultExplanation"></p>
+
+          <!-- Top Signals -->
+          <div class="signals-section">
+            <div class="signals-title">KEY SIGNALS</div>
+            <div class="signals-list" id="signalsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="features-section" id="featuresSection" style="display:none">
+      <div class="features-header">
+        <span class="panel-label">LINGUISTIC FINGERPRINT</span>
+        <span class="features-sub">8 analyzed dimensions</span>
+      </div>
+      <div class="features-grid" id="featuresGrid"></div>
+    </div>
+  </main>
+
+  <!-- How It Works -->
+  <section class="how-section">
+    <div class="how-inner">
+      <div class="section-tag">METHODOLOGY</div>
+      <h2 class="section-title">The science of<br><em>linguistic fingerprinting</em></h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <h3>Burstiness Analysis</h3>
+          <p>Measures sentence-length variation. Humans write in bursts — long complex sentences followed by short punchy ones. AI produces suspiciously uniform cadence.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <h3>Perplexity Proxy</h3>
+          <p>AI text is highly predictable — it chooses the statistically "safe" word. We measure vocabulary entropy to detect low-perplexity generation patterns.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <h3>Structural Uniformity</h3>
+          <p>AI obsessively structures text into equal-length paragraphs with mandatory transitions. Humans are messy — and that messiness is the signal.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">04</div>
+          <h3>Transition Phrase Detection</h3>
+          <p>"Furthermore", "Moreover", "In conclusion" — AI loves these academic connectors. We count their density as a direct AI signature.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-logo">◈ LinguaLens</span>
+      <span class="footer-note">Built for academic integrity research. Not a replacement for human judgment.</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

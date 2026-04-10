@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — LinguaLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">LinguaLens</span>
+      </div>
+      <nav class="header-nav">
+        <a href="/" class="nav-link">Detector</a>
+        <a href="/about" class="nav-link active">About</a>
+        <a href="/api/health" class="nav-link" target="_blank">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="about-page">
+    <div class="about-inner">
+      <div class="section-tag">ABOUT THE PROJECT</div>
+      <h1 class="about-title">The Linguistic<br><em>Fingerprint</em> Research</h1>
+
+      <div class="about-body">
+        <div class="about-text">
+          <h2>The Problem</h2>
+          <p>The rapid adoption of Large Language Models has created a critical challenge for academic institutions: verifying authorship authenticity. AI-generated text is grammatically perfect — but it lacks the stylistic "noise," personal voice, and structural variability inherent in human writing.</p>
+          <p>Traditional plagiarism checkers look for direct text matches. They are entirely ineffective against generative AI, since every AI output is unique. A new class of binary classifiers is needed — ones that analyze <em>latent features</em> of text rather than surface matches.</p>
+
+          <h2>The Solution</h2>
+          <p>LinguaLens analyzes 8 dimensions of a text's "linguistic fingerprint" — quantitative features extracted from the structure, vocabulary, and style of the writing — to produce an authorship probability score.</p>
+
+          <h2>The 8 Signals</h2>
+          <div class="signal-table">
+            <div class="signal-row">
+              <span class="signal-name">Burstiness</span>
+              <span class="signal-desc">Variance in sentence lengths. Humans write with rhythm and variation; AI produces uniform cadence.</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-name">Perplexity Proxy</span>
+              <span class="signal-desc">Shannon entropy of word distribution. Low entropy = predictable AI vocabulary choices.</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-name">Type-Token Ratio</span>
+              <span class="signal-desc">Unique words / total words (length-adjusted). AI tends toward repetitive vocabulary.</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-name">Transition Phrase Density</span>
+              <span class="signal-desc">Frequency of "Furthermore", "Moreover", "In conclusion" — classic AI over-structuring.</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-name">Hedge Word Ratio</span>
+              <span class="signal-desc">"Generally", "typically", "arguably" — AI over-hedges to appear balanced.</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-name">Paragraph Uniformity</span>
+              <span class="signal-desc">Coefficient of variation in paragraph lengths. AI produces suspiciously equal-length paragraphs.</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-name">Personal Pronoun Ratio</span>
+              <span class="signal-desc">Frequency of I/me/my/we. Humans write with personal voice; AI defaults to impersonal.</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-name">Punctuation Density</span>
+              <span class="signal-desc">Em-dashes, ellipses, parentheses per word. Humans use richer, more varied punctuation.</span>
+            </div>
+          </div>
+
+          <h2>Limitations</h2>
+          <p>LinguaLens uses a heuristic weighted classifier — not a fine-tuned transformer model. It is designed as a research and educational tool. Results should be treated as probabilistic signals, not definitive proof. Human judgment remains essential.</p>
+          <p>For production-grade detection, consider fine-tuned models like RoBERTa trained on labeled human/AI essay pairs. This tool demonstrates the feature engineering pipeline that would feed such a model.</p>
+
+          <h2>Technology Stack</h2>
+          <ul class="tech-list">
+            <li><span class="tech">Python 3.11+</span> — Core runtime</li>
+            <li><span class="tech">Flask</span> — Web framework</li>
+            <li><span class="tech">NLTK / regex</span> — Linguistic feature extraction</li>
+            <li><span class="tech">Vanilla JS</span> — Frontend (no framework bloat)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-logo">◈ LinguaLens</span>
+      <span class="footer-note">Built for academic integrity research. Not a replacement for human judgment.</span>
+    </div>
+  </footer>
+</body>
+</html>
